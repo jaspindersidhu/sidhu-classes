@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Syllabus – SIDHU Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --accent: #7ECFFF;
+    --accent-light: #E6F6FF;
+    --ink: #1C1C3A;
+    --ink2: #3D3D60;
+    --muted: #7A7A9A;
+    --cream: #FAFBFF;
+    --pale: #EEF7FF;
+    --border: rgba(28,28,58,0.08);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+  .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 60px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+  .topbar-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .topbar-brand span { width: 8px; height: 8px; background: #6B5CE7; border-radius: 50%; display: inline-block; }
+  .back-btn { font-size: 13px; font-weight: 500; color: #6B5CE7; text-decoration: none; display: flex; align-items: center; gap: 6px; padding: 7px 16px; border: 1.5px solid #6B5CE7; border-radius: 100px; transition: background 0.15s; }
+  .back-btn:hover { background: #6B5CE7; color: #fff; }
+  .hero { background: var(--pale); padding: 70px 60px 50px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: '🔬'; position: absolute; right: 80px; top: 50%; transform: translateY(-50%); font-size: 160px; opacity: 0.18; pointer-events: none; }
+  .subject-tag { display: inline-flex; align-items: center; gap: 7px; background: var(--accent); color: var(--ink); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 16px; border-radius: 100px; margin-bottom: 22px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 60px); color: var(--ink); line-height: 1.05; margin-bottom: 16px; }
+  .hero p { font-size: 16px; color: var(--ink2); max-width: 560px; line-height: 1.7; margin-bottom: 28px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-pill { background: #fff; border: 1.5px solid var(--border); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 500; color: var(--ink2); }
+  .grade-nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 60px; display: flex; gap: 0; overflow-x: auto; }
+  .grade-tab { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; padding: 16px 24px; border: none; background: none; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
+  .grade-tab:hover { color: var(--ink); }
+  .grade-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .content { padding: 50px 60px; max-width: 1100px; }
+  .grade-section { display: none; }
+  .grade-section.active { display: block; }
+  .grade-header { margin-bottom: 36px; }
+  .grade-header h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .grade-header p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .units-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 40px; }
+  .unit-card { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 24px 22px; transition: border-color 0.2s, transform 0.2s; }
+  .unit-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .unit-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .unit-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .unit-topics { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .unit-topics li { font-size: 13.5px; color: var(--ink2); line-height: 1.5; padding-left: 16px; position: relative; }
+  .unit-topics li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+  .skills-box { background: var(--accent-light); border-radius: 14px; padding: 22px 24px; margin-bottom: 30px; }
+  .skills-box h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip { background: #fff; border: 1px solid rgba(28,28,58,0.1); border-radius: 100px; padding: 5px 14px; font-size: 12.5px; font-weight: 500; color: var(--ink2); }
+  @media (max-width: 768px) { .topbar, .hero, .grade-nav, .content { padding-left: 20px; padding-right: 20px; } .hero::before { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="topbar-brand" href="sidhu_coaching_brochure.html"><span></span>SIDHU Classes</a>
+  <a class="back-btn" href="javascript:history.back()">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="subject-tag">🔬 Subject Overview</div>
+  <h1>Science</h1>
+  <p>A hands-on, inquiry-based program covering Biology, Chemistry, Physics and Earth & Space Science — aligned with the Ontario curriculum and designed to spark curiosity from Grade 6 to 10.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Grade 6 – 10</span>
+    <span class="hero-pill">Ontario Curriculum</span>
+    <span class="hero-pill">Mon – Fri · 2–6 PM</span>
+    <span class="hero-pill">GTA</span>
+  </div>
+</div>
+
+<div class="grade-nav">
+  <button class="grade-tab active" onclick="showGrade('g6', this)">Grade 6</button>
+  <button class="grade-tab" onclick="showGrade('g7', this)">Grade 7</button>
+  <button class="grade-tab" onclick="showGrade('g8', this)">Grade 8</button>
+  <button class="grade-tab" onclick="showGrade('g9', this)">Grade 9</button>
+  <button class="grade-tab" onclick="showGrade('g10', this)">Grade 10</button>
+</div>
+
+<div class="content">
+
+  <!-- GRADE 6 -->
+  <div class="grade-section active" id="g6">
+    <div class="grade-header"><h2>Grade 6 Science</h2><p>Introduces key concepts in biodiversity, electricity, flight and space — encouraging curiosity and scientific thinking.</p></div>
+    <div class="units-grid">
+      <div class="unit-card"><div class="unit-num">Unit 1 · Biology</div><div class="unit-title">Biodiversity</div><ul class="unit-topics"><li>Characteristics of living things</li><li>Classification systems (kingdoms)</li><li>Adaptations and survival</li><li>Ecosystems and biodiversity</li><li>Human impact on species diversity</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 2 · Physics</div><div class="unit-title">Flight</div><ul class="unit-topics"><li>Properties of air and how flight works</li><li>Four forces of flight: lift, thrust, drag, gravity</li><li>Bernoulli's principle</li><li>Design of wings and airfoils</li><li>History of flight</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 3 · Physics</div><div class="unit-title">Electricity</div><ul class="unit-topics"><li>Static and current electricity</li><li>Series and parallel circuits</li><li>Conductors and insulators</li><li>Electrical safety</li><li>Energy transformation</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 4 · Earth & Space</div><div class="unit-title">Space</div><ul class="unit-topics"><li>The solar system and beyond</li><li>Earth's rotation and revolution</li><li>Phases of the moon</li><li>Stars, galaxies and the universe</li><li>Space exploration history</li></ul></div>
+    </div>
+    <div class="skills-box"><h4>Key Skills Developed</h4><div class="skills-list"><span class="skill-chip">Scientific inquiry</span><span class="skill-chip">Observation & classification</span><span class="skill-chip">Circuit diagrams</span><span class="skill-chip">Research skills</span><span class="skill-chip">Data recording</span></div></div>
+  </div>
+
+  <!-- GRADE 7 -->
+  <div class="grade-section" id="g7">
+    <div class="grade-header"><h2>Grade 7 Science</h2><p>Explores pure substances, ecosystems, form & function in biology, and the properties of heat — building both conceptual and procedural scientific skills.</p></div>
+    <div class="units-grid">
+      <div class="unit-card"><div class="unit-num">Unit 1 · Chemistry</div><div class="unit-title">Pure Substances & Mixtures</div><ul class="unit-topics"><li>Elements, compounds and mixtures</li><li>Physical vs. chemical properties</li><li>Separation techniques (filtration, distillation)</li><li>Solutions: solute and solvent</li><li>Concentration and saturation</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 2 · Biology</div><div class="unit-title">Interactions in the Environment</div><ul class="unit-topics"><li>Food webs and energy flow</li><li>Producers, consumers and decomposers</li><li>Population dynamics</li><li>Human impact on ecosystems</li><li>Sustainable resource use</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 3 · Biology</div><div class="unit-title">Form & Function</div><ul class="unit-topics"><li>Structural adaptations in plants and animals</li><li>Organ systems and their functions</li><li>How structure relates to function</li><li>Cells: plant vs. animal</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 4 · Physics</div><div class="unit-title">Heat in the Environment</div><ul class="unit-topics"><li>Temperature vs. thermal energy</li><li>Heat transfer: conduction, convection, radiation</li><li>Effects of heat on matter</li><li>Thermal expansion and contraction</li><li>Climate and greenhouse effect (intro)</li></ul></div>
+    </div>
+    <div class="skills-box"><h4>Key Skills Developed</h4><div class="skills-list"><span class="skill-chip">Lab techniques</span><span class="skill-chip">Classification</span><span class="skill-chip">Ecosystem analysis</span><span class="skill-chip">Data collection</span><span class="skill-chip">Hypothesis testing</span></div></div>
+  </div>
+
+  <!-- GRADE 8 -->
+  <div class="grade-section" id="g8">
+    <div class="grade-header"><h2>Grade 8 Science</h2><p>Covers cells and body systems, systems in action, water and fluids — integrating biology, physics and earth science in a rich, connected curriculum.</p></div>
+    <div class="units-grid">
+      <div class="unit-card"><div class="unit-num">Unit 1 · Biology</div><div class="unit-title">Cells, Tissues, Organs & Systems</div><ul class="unit-topics"><li>Cell structure: organelles and their functions</li><li>Cell division (mitosis overview)</li><li>Tissues, organs and organ systems</li><li>Digestive, circulatory, respiratory and nervous systems</li><li>Disease and the immune system (intro)</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 2 · Physics</div><div class="unit-title">Systems in Action</div><ul class="unit-topics"><li>Simple machines: levers, pulleys, inclined planes</li><li>Mechanical advantage and efficiency</li><li>Work, force and energy</li><li>Systems and sub-systems</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 3 · Earth Science</div><div class="unit-title">Water Systems</div><ul class="unit-topics"><li>The water cycle</li><li>Freshwater and saltwater systems</li><li>Water quality and pollution</li><li>Watersheds and drainage basins</li><li>Human impact on water systems</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 4 · Physics</div><div class="unit-title">Fluids</div><ul class="unit-topics"><li>Properties of fluids: viscosity, density, compressibility</li><li>Buoyancy and Archimedes' principle</li><li>Pressure in fluids (Pascal's Law)</li><li>Hydraulic and pneumatic systems</li></ul></div>
+    </div>
+    <div class="skills-box"><h4>Key Skills Developed</h4><div class="skills-list"><span class="skill-chip">Microscopy skills</span><span class="skill-chip">Systems thinking</span><span class="skill-chip">Experimental design</span><span class="skill-chip">Environmental analysis</span><span class="skill-chip">Data graphing</span></div></div>
+  </div>
+
+  <!-- GRADE 9 -->
+  <div class="grade-section" id="g9">
+    <div class="grade-header"><h2>Grade 9 Science (SNC1D / SNC1P)</h2><p>The first high-school science credit. Covers all four major science disciplines at a foundational level, building essential knowledge for senior science courses.</p></div>
+    <div class="units-grid">
+      <div class="unit-card"><div class="unit-num">Unit 1 · Biology</div><div class="unit-title">Sustainable Ecosystems</div><ul class="unit-topics"><li>Ecosystem structure and function</li><li>Nutrient cycles: carbon, nitrogen, water</li><li>Biodiversity and ecosystem stability</li><li>Limiting factors and carrying capacity</li><li>Human activity and sustainability</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 2 · Chemistry</div><div class="unit-title">Atoms, Elements & Compounds</div><ul class="unit-topics"><li>Atomic structure: protons, neutrons, electrons</li><li>The periodic table and element properties</li><li>Ionic and covalent bonding</li><li>Chemical formulas and naming compounds</li><li>Physical vs. chemical changes</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 3 · Physics</div><div class="unit-title">Characteristics of Electricity</div><ul class="unit-topics"><li>Electric charge and static electricity</li><li>Current, voltage and resistance (Ohm's Law)</li><li>Series and parallel circuits</li><li>Electrical power and energy</li><li>Renewable vs. non-renewable energy sources</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 4 · Earth & Space</div><div class="unit-title">Exploring the Universe</div><ul class="unit-topics"><li>The Big Bang theory</li><li>Stars: life cycle and classification</li><li>Galaxies and the expanding universe</li><li>Technologies for space exploration</li><li>Canada's contribution to space science</li></ul></div>
+    </div>
+    <div class="skills-box"><h4>Key Skills Developed</h4><div class="skills-list"><span class="skill-chip">Scientific communication</span><span class="skill-chip">Atomic theory</span><span class="skill-chip">Ohm's Law</span><span class="skill-chip">Ecosystem analysis</span><span class="skill-chip">Lab safety & design</span><span class="skill-chip">Science & technology connections</span></div></div>
+  </div>
+
+  <!-- GRADE 10 -->
+  <div class="grade-section" id="g10">
+    <div class="grade-header"><h2>Grade 10 Science (SNC2D / SNC2P)</h2><p>Deepens understanding of body systems, chemical reactions, optics and climate change — preparing students for specialized Grade 11 science courses.</p></div>
+    <div class="units-grid">
+      <div class="unit-card"><div class="unit-num">Unit 1 · Biology</div><div class="unit-title">Tissues, Organs & Systems</div><ul class="unit-topics"><li>Cell differentiation and tissue types</li><li>Major organ systems (detailed)</li><li>Reproductive systems and genetics (intro)</li><li>Homeostasis</li><li>Disease, immunity and biotechnology</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 2 · Chemistry</div><div class="unit-title">Chemical Reactions</div><ul class="unit-topics"><li>Types of chemical reactions</li><li>Balancing chemical equations</li><li>Acids, bases and pH scale</li><li>Neutralization and salts</li><li>Stoichiometry (introduction)</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 3 · Physics</div><div class="unit-title">Light & Geometric Optics</div><ul class="unit-topics"><li>Properties of light: reflection, refraction, dispersion</li><li>Ray diagrams for mirrors and lenses</li><li>Snell's Law and critical angle</li><li>Optical devices: cameras, microscopes, telescopes</li><li>The electromagnetic spectrum</li></ul></div>
+      <div class="unit-card"><div class="unit-num">Unit 4 · Earth Science</div><div class="unit-title">Climate Change</div><ul class="unit-topics"><li>Earth's climate system</li><li>Greenhouse gases and the enhanced greenhouse effect</li><li>Evidence for climate change</li><li>Impacts on ecosystems and human society</li><li>Mitigation and adaptation strategies</li></ul></div>
+    </div>
+    <div class="skills-box"><h4>Key Skills Developed</h4><div class="skills-list"><span class="skill-chip">Balancing equations</span><span class="skill-chip">Ray diagrams</span><span class="skill-chip">Genetics basics</span><span class="skill-chip">Acid-base chemistry</span><span class="skill-chip">Climate analysis</span><span class="skill-chip">Research & evidence evaluation</span></div></div>
+  </div>
+
+</div>
+
+<script>
+  function showGrade(id, btn) {
+    document.querySelectorAll('.grade-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.grade-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>

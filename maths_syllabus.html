@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Syllabus – SIDHU Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --accent: #F5C518;
+    --accent-light: #FFF7CC;
+    --ink: #1C1C3A;
+    --ink2: #3D3D60;
+    --muted: #7A7A9A;
+    --cream: #FAFBFF;
+    --pale: #FFFCEB;
+    --border: rgba(28,28,58,0.08);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+
+  /* NAV */
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .topbar-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .topbar-brand span { width: 8px; height: 8px; background: #6B5CE7; border-radius: 50%; display: inline-block; }
+  .back-btn { font-size: 13px; font-weight: 500; color: #6B5CE7; text-decoration: none; display: flex; align-items: center; gap: 6px; padding: 7px 16px; border: 1.5px solid #6B5CE7; border-radius: 100px; transition: background 0.15s; }
+  .back-btn:hover { background: #6B5CE7; color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: var(--pale);
+    padding: 70px 60px 50px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🧮';
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 160px;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .subject-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+  .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 60px); color: var(--ink); line-height: 1.05; margin-bottom: 16px; }
+  .hero p { font-size: 16px; color: var(--ink2); max-width: 560px; line-height: 1.7; margin-bottom: 28px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-pill { background: #fff; border: 1.5px solid var(--border); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 500; color: var(--ink2); }
+
+  /* GRADE TABS */
+  .grade-nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 60px; display: flex; gap: 0; overflow-x: auto; }
+  .grade-tab { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; padding: 16px 24px; border: none; background: none; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
+  .grade-tab:hover { color: var(--ink); }
+  .grade-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+  /* CONTENT */
+  .content { padding: 50px 60px; max-width: 1100px; }
+  .grade-section { display: none; }
+  .grade-section.active { display: block; }
+
+  .grade-header { margin-bottom: 36px; }
+  .grade-header h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .grade-header p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+  .units-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 40px; }
+
+  .unit-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .unit-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  .unit-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .unit-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .unit-topics { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .unit-topics li { font-size: 13.5px; color: var(--ink2); line-height: 1.5; padding-left: 16px; position: relative; }
+  .unit-topics li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+
+  .skills-box { background: var(--accent-light); border-radius: 14px; padding: 22px 24px; margin-bottom: 30px; }
+  .skills-box h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip { background: #fff; border: 1px solid rgba(28,28,58,0.1); border-radius: 100px; padding: 5px 14px; font-size: 12.5px; font-weight: 500; color: var(--ink2); }
+
+  @media (max-width: 768px) {
+    .topbar, .hero, .grade-nav, .content { padding-left: 20px; padding-right: 20px; }
+    .hero::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="topbar-brand" href="sidhu_coaching_brochure.html"><span></span>SIDHU Classes</a>
+  <a class="back-btn" href="javascript:history.back()">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="subject-tag">📐 Subject Overview</div>
+  <h1>Mathematics</h1>
+  <p>A structured, Ontario curriculum-aligned program covering Number Sense, Algebra, Geometry, Data Management and more — building strong mathematical thinking from Grade 6 through Grade 10.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Grade 6 – 10</span>
+    <span class="hero-pill">Ontario Curriculum</span>
+    <span class="hero-pill">Mon – Fri · 2–6 PM</span>
+    <span class="hero-pill">GTA</span>
+  </div>
+</div>
+
+<div class="grade-nav">
+  <button class="grade-tab active" onclick="showGrade('g6', this)">Grade 6</button>
+  <button class="grade-tab" onclick="showGrade('g7', this)">Grade 7</button>
+  <button class="grade-tab" onclick="showGrade('g8', this)">Grade 8</button>
+  <button class="grade-tab" onclick="showGrade('g9', this)">Grade 9</button>
+  <button class="grade-tab" onclick="showGrade('g10', this)">Grade 10</button>
+</div>
+
+<div class="content">
+
+  <!-- GRADE 6 -->
+  <div class="grade-section active" id="g6">
+    <div class="grade-header">
+      <h2>Grade 6 Mathematics</h2>
+      <p>Builds foundational skills in number operations, fractions, basic algebra and data — setting students up for the transition to more abstract reasoning in junior grades.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1</div>
+        <div class="unit-title">Number Sense & Numeration</div>
+        <ul class="unit-topics">
+          <li>Whole numbers and place value up to 1 000 000</li>
+          <li>Fractions, decimals and percentages</li>
+          <li>Integers (introduction)</li>
+          <li>Order of operations (BEDMAS)</li>
+          <li>Multiplication and division of fractions</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2</div>
+        <div class="unit-title">Measurement</div>
+        <ul class="unit-topics">
+          <li>Area of triangles and parallelograms</li>
+          <li>Volume of rectangular prisms</li>
+          <li>Perimeter and circumference</li>
+          <li>Converting metric units</li>
+          <li>Surface area of 3D shapes</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3</div>
+        <div class="unit-title">Geometry & Spatial Sense</div>
+        <ul class="unit-topics">
+          <li>Properties of 2D shapes and polygons</li>
+          <li>Angles — measuring and classifying</li>
+          <li>Transformations: translation, reflection, rotation</li>
+          <li>Coordinate grids and mapping</li>
+          <li>Introduction to nets of 3D shapes</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4</div>
+        <div class="unit-title">Patterning & Algebra</div>
+        <ul class="unit-topics">
+          <li>Identifying and extending patterns</li>
+          <li>Writing pattern rules using variables</li>
+          <li>Solving equations with one variable</li>
+          <li>Introduction to graphing relationships</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 5</div>
+        <div class="unit-title">Data Management & Probability</div>
+        <ul class="unit-topics">
+          <li>Collecting, organizing and displaying data</li>
+          <li>Mean, median and mode</li>
+          <li>Bar graphs, line graphs and pictographs</li>
+          <li>Probability as a fraction, decimal and percent</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Mental math</span><span class="skill-chip">Estimation</span><span class="skill-chip">Logical reasoning</span><span class="skill-chip">Graph interpretation</span><span class="skill-chip">Pattern recognition</span><span class="skill-chip">Problem solving</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 7 -->
+  <div class="grade-section" id="g7">
+    <div class="grade-header">
+      <h2>Grade 7 Mathematics</h2>
+      <p>Deepens understanding of integers, fractions, proportional reasoning and introduces linear relations — critical preparation for high school mathematics.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1</div>
+        <div class="unit-title">Number Sense & Numeration</div>
+        <ul class="unit-topics">
+          <li>Integers: adding, subtracting, multiplying, dividing</li>
+          <li>Fractions, decimals and percents interchangeably</li>
+          <li>Ratios and rates</li>
+          <li>Proportional reasoning</li>
+          <li>Squares and square roots (introduction)</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2</div>
+        <div class="unit-title">Measurement</div>
+        <ul class="unit-topics">
+          <li>Circumference and area of circles</li>
+          <li>Area of composite 2D shapes</li>
+          <li>Volume of prisms and cylinders</li>
+          <li>Surface area of 3D figures</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3</div>
+        <div class="unit-title">Geometry & Spatial Sense</div>
+        <ul class="unit-topics">
+          <li>Interior and exterior angles of polygons</li>
+          <li>Congruency and similarity</li>
+          <li>Geometric constructions using compass & protractor</li>
+          <li>Transformations on the coordinate plane</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4</div>
+        <div class="unit-title">Patterning & Algebra</div>
+        <ul class="unit-topics">
+          <li>Linear growing patterns</li>
+          <li>Writing and graphing equations</li>
+          <li>Solving multi-step equations</li>
+          <li>Tables of values and first differences</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 5</div>
+        <div class="unit-title">Data Management & Probability</div>
+        <ul class="unit-topics">
+          <li>Stem-and-leaf plots and histograms</li>
+          <li>Measures of central tendency and spread</li>
+          <li>Experimental vs. theoretical probability</li>
+          <li>Tree diagrams and sample space</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Integer operations</span><span class="skill-chip">Proportional thinking</span><span class="skill-chip">Equation solving</span><span class="skill-chip">Circle geometry</span><span class="skill-chip">Data analysis</span><span class="skill-chip">Probability reasoning</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 8 -->
+  <div class="grade-section" id="g8">
+    <div class="grade-header">
+      <h2>Grade 8 Mathematics</h2>
+      <p>Consolidates junior math with a focus on rational numbers, linear equations and geometric reasoning — the final stepping stone before high school math.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1</div>
+        <div class="unit-title">Number Sense & Numeration</div>
+        <ul class="unit-topics">
+          <li>Rational numbers (fractions, decimals, integers)</li>
+          <li>Exponents and powers of 10</li>
+          <li>Square roots and perfect squares</li>
+          <li>Percent increase/decrease and tip/tax problems</li>
+          <li>Scientific notation (introduction)</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2</div>
+        <div class="unit-title">Measurement</div>
+        <ul class="unit-topics">
+          <li>Pythagorean theorem</li>
+          <li>Surface area and volume of cylinders, pyramids and cones</li>
+          <li>Scale drawings and factors</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3</div>
+        <div class="unit-title">Geometry & Spatial Sense</div>
+        <ul class="unit-topics">
+          <li>Properties of circles</li>
+          <li>Angle relationships in triangles and parallel lines</li>
+          <li>Dilations and scale factors</li>
+          <li>3D geometry and orthographic views</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4</div>
+        <div class="unit-title">Patterning & Algebra</div>
+        <ul class="unit-topics">
+          <li>Linear relations and their graphs</li>
+          <li>Slope and rate of change</li>
+          <li>Multi-step equation solving</li>
+          <li>Introduction to inequalities</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 5</div>
+        <div class="unit-title">Data Management & Probability</div>
+        <ul class="unit-topics">
+          <li>Scatter plots and line of best fit</li>
+          <li>Correlation vs. causation</li>
+          <li>Compound probability events</li>
+          <li>Census vs. sample data</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Pythagorean theorem</span><span class="skill-chip">Slope & rate of change</span><span class="skill-chip">Rational number operations</span><span class="skill-chip">Scatter plots</span><span class="skill-chip">Exponent laws</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 9 -->
+  <div class="grade-section" id="g9">
+    <div class="grade-header">
+      <h2>Grade 9 Mathematics (MPM1D / MFM1P)</h2>
+      <p>The first credit-level mathematics course. Covers linear relations, analytic geometry, polynomials and measurement — core concepts that recur throughout all senior math courses.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1</div>
+        <div class="unit-title">Number Sense & Algebra</div>
+        <ul class="unit-topics">
+          <li>Rational numbers and real number system</li>
+          <li>Polynomials: adding, subtracting, multiplying</li>
+          <li>Expanding and simplifying algebraic expressions</li>
+          <li>Solving linear equations and word problems</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2</div>
+        <div class="unit-title">Linear Relations</div>
+        <ul class="unit-topics">
+          <li>Slope-intercept form: y = mx + b</li>
+          <li>Standard form and point-slope form</li>
+          <li>Graphing linear equations</li>
+          <li>Interpreting slope as rate of change</li>
+          <li>Direct and partial variation</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3</div>
+        <div class="unit-title">Analytic Geometry</div>
+        <ul class="unit-topics">
+          <li>Length, midpoint and slope formulas</li>
+          <li>Properties of geometric figures using coordinates</li>
+          <li>Equation of a line through two points</li>
+          <li>Solving systems of linear equations graphically</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4</div>
+        <div class="unit-title">Measurement & Geometry</div>
+        <ul class="unit-topics">
+          <li>Optimizing perimeter, area and volume</li>
+          <li>Surface area and volume of 3D solids</li>
+          <li>Applying Pythagorean theorem in real contexts</li>
+          <li>Similar triangles and proportional reasoning</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Linear equations</span><span class="skill-chip">Graphing lines</span><span class="skill-chip">Slope & intercept</span><span class="skill-chip">Analytic geometry</span><span class="skill-chip">Polynomial operations</span><span class="skill-chip">Systems of equations</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 10 -->
+  <div class="grade-section" id="g10">
+    <div class="grade-header">
+      <h2>Grade 10 Mathematics (MPM2D / MFM2P)</h2>
+      <p>Advances into quadratic relations, trigonometry and analytic geometry — essential preparation for Grade 11 and 12 university or college pathways.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1</div>
+        <div class="unit-title">Quadratic Relations</div>
+        <ul class="unit-topics">
+          <li>Introduction to quadratic functions</li>
+          <li>Vertex form: y = a(x–h)² + k</li>
+          <li>Factored and standard form</li>
+          <li>Solving quadratics: factoring, quadratic formula, completing the square</li>
+          <li>Graphing parabolas and identifying key features</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2</div>
+        <div class="unit-title">Analytic Geometry</div>
+        <ul class="unit-topics">
+          <li>Equation of a circle centred at origin</li>
+          <li>Midpoint, length and slope revisited</li>
+          <li>Systems of equations: linear-quadratic</li>
+          <li>Properties of quadrilaterals using coordinates</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3</div>
+        <div class="unit-title">Trigonometry</div>
+        <ul class="unit-topics">
+          <li>Primary trig ratios: SOH-CAH-TOA</li>
+          <li>Solving right triangles</li>
+          <li>Sine law and cosine law (introduction)</li>
+          <li>Angles of elevation and depression</li>
+          <li>3D trigonometry problems</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4</div>
+        <div class="unit-title">Algebra & Factoring</div>
+        <ul class="unit-topics">
+          <li>Expanding double brackets</li>
+          <li>Common factoring and grouping</li>
+          <li>Factoring trinomials (a=1 and a≠1)</li>
+          <li>Difference of squares and perfect square trinomials</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Quadratic functions</span><span class="skill-chip">Factoring</span><span class="skill-chip">Trigonometry</span><span class="skill-chip">Parabola graphing</span><span class="skill-chip">Quadratic formula</span><span class="skill-chip">Coordinate geometry</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showGrade(id, btn) {
+    document.querySelectorAll('.grade-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.grade-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
