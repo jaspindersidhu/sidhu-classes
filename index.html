@@ -107,30 +107,44 @@
     opacity: 0.6;
   }
 
-  .nav-links > li:hover .nav-arrow { transform: rotate(180deg); }
+  .nav-links > li:hover .nav-arrow,
+  .nav-arrow.rotated { transform: rotate(180deg); }
 
   /* Dropdown */
   .dropdown {
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateY(4px);
     background: #fff;
     border: 1px solid rgba(28,28,58,0.09);
     border-radius: 16px;
     padding: 8px;
-    min-width: 200px;
-    box-shadow: 0 12px 40px rgba(28,28,58,0.12);
+    min-width: 220px;
+    box-shadow: 0 12px 40px rgba(28,28,58,0.14);
     opacity: 0;
     pointer-events: none;
-    transform: translateX(-50%) translateY(-6px);
     transition: opacity 0.18s, transform 0.18s;
     z-index: 200;
     list-style: none;
+    /* Bridge the gap so mouse can travel from link to dropdown */
+    padding-top: 16px;
+    margin-top: -8px;
   }
 
-  .nav-links > li:hover .dropdown,
-  .nav-links > li:focus-within .dropdown {
+  /* Visible bridge before the card */
+  .dropdown::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: transparent;
+  }
+
+  .dropdown.open,
+  .nav-links > li:hover .dropdown {
     opacity: 1;
     pointer-events: all;
     transform: translateX(-50%) translateY(0);
@@ -679,8 +693,7 @@
   </a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
-    <li>
-      <a href="#services">Services <span class="nav-arrow">▼</span></a>
+    <li class="has-dropdown">
       <ul class="dropdown">
         <li>
           <a href="maths_syllabus.html" target="_blank">
@@ -999,6 +1012,7 @@
 </footer>
 
 <script>
+  // Hamburger menu
   const hamburger = document.getElementById('hamburger');
   const navLinks  = document.getElementById('navLinks');
 
@@ -1006,12 +1020,13 @@
     navLinks.classList.toggle('open');
   });
 
-  navLinks.querySelectorAll('a').forEach(link => {
+  navLinks.querySelectorAll('a:not(.dropdown li a)').forEach(link => {
     link.addEventListener('click', () => navLinks.classList.remove('open'));
   });
 
+  // Scroll spy
   const sections = document.querySelectorAll('section[id], div[id]');
-  const links    = document.querySelectorAll('.nav-links a');
+  const links    = document.querySelectorAll('.nav-links > li > a');
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -1025,6 +1040,33 @@
   }, { threshold: 0.3 });
 
   sections.forEach(s => observer.observe(s));
+
+  // Dropdown: click toggle (works on all devices)
+  const serviceItem = document.querySelector('.has-dropdown');
+  const dropdown    = document.querySelector('.dropdown');
+
+  if (serviceItem && dropdown) {
+    // Click toggle
+    serviceItem.querySelector(':scope > a').addEventListener('click', (e) => {
+      e.preventDefault();
+      const isOpen = dropdown.classList.contains('open');
+      // Close all dropdowns first
+      document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+      document.querySelectorAll('.nav-arrow.rotated').forEach(a => a.classList.remove('rotated'));
+      if (!isOpen) {
+        dropdown.classList.add('open');
+        serviceItem.querySelector('.nav-arrow').classList.add('rotated');
+      }
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!serviceItem.contains(e.target)) {
+        dropdown.classList.remove('open');
+        serviceItem.querySelector('.nav-arrow').classList.remove('rotated');
+      }
+    });
+  }
 </script>
 </body>
 </html>
