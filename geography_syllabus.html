@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geography Syllabus – SIDHU Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --accent: #7EECC8;
+    --accent-light: #E4FBF4;
+    --ink: #1C1C3A;
+    --ink2: #3D3D60;
+    --muted: #7A7A9A;
+    --cream: #FAFBFF;
+    --pale: #EDFBF6;
+    --border: rgba(28,28,58,0.08);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+  .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 60px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+  .topbar-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .topbar-brand span { width: 8px; height: 8px; background: #6B5CE7; border-radius: 50%; display: inline-block; }
+  .back-btn { font-size: 13px; font-weight: 500; color: #6B5CE7; text-decoration: none; display: flex; align-items: center; gap: 6px; padding: 7px 16px; border: 1.5px solid #6B5CE7; border-radius: 100px; transition: background 0.15s; }
+  .back-btn:hover { background: #6B5CE7; color: #fff; }
+  .hero { background: var(--pale); padding: 70px 60px 50px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: '🌍'; position: absolute; right: 80px; top: 50%; transform: translateY(-50%); font-size: 160px; opacity: 0.18; pointer-events: none; }
+  .subject-tag { display: inline-flex; align-items: center; gap: 7px; background: var(--accent); color: var(--ink); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 16px; border-radius: 100px; margin-bottom: 22px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 60px); color: var(--ink); line-height: 1.05; margin-bottom: 16px; }
+  .hero p { font-size: 16px; color: var(--ink2); max-width: 560px; line-height: 1.7; margin-bottom: 28px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-pill { background: #fff; border: 1.5px solid var(--border); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 500; color: var(--ink2); }
+  .grade-nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 60px; display: flex; gap: 0; overflow-x: auto; }
+  .grade-tab { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; padding: 16px 24px; border: none; background: none; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
+  .grade-tab:hover { color: var(--ink); }
+  .grade-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .content { padding: 50px 60px; max-width: 1100px; }
+  .grade-section { display: none; }
+  .grade-section.active { display: block; }
+  .grade-header { margin-bottom: 36px; }
+  .grade-header h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .grade-header p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .units-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 40px; }
+  .unit-card { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 24px 22px; transition: border-color 0.2s, transform 0.2s; }
+  .unit-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .unit-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .unit-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .unit-topics { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .unit-topics li { font-size: 13.5px; color: var(--ink2); line-height: 1.5; padding-left: 16px; position: relative; }
+  .unit-topics li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+  .skills-box { background: var(--accent-light); border-radius: 14px; padding: 22px 24px; margin-bottom: 30px; }
+  .skills-box h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip { background: #fff; border: 1px solid rgba(28,28,58,0.1); border-radius: 100px; padding: 5px 14px; font-size: 12.5px; font-weight: 500; color: var(--ink2); }
+  @media (max-width: 768px) { .topbar, .hero, .grade-nav, .content { padding-left: 20px; padding-right: 20px; } .hero::before { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="topbar-brand" href="sidhu_coaching_brochure.html"><span></span>SIDHU Classes</a>
+  <a class="back-btn" href="javascript:history.back()">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="subject-tag">🌍 Subject Overview</div>
+  <h1>Geography</h1>
+  <p>A rich, Ontario curriculum-aligned program exploring physical and human geography — from Canada's landforms and climate to global connections, sustainability and urban systems across Grades 6 to 10.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Grade 6 – 10</span>
+    <span class="hero-pill">Ontario Curriculum</span>
+    <span class="hero-pill">Mon – Fri · 2–6 PM</span>
+    <span class="hero-pill">GTA</span>
+  </div>
+</div>
+
+<div class="grade-nav">
+  <button class="grade-tab active" onclick="showGrade('g6', this)">Grade 6</button>
+  <button class="grade-tab" onclick="showGrade('g7', this)">Grade 7</button>
+  <button class="grade-tab" onclick="showGrade('g8', this)">Grade 8</button>
+  <button class="grade-tab" onclick="showGrade('g9', this)">Grade 9</button>
+  <button class="grade-tab" onclick="showGrade('g10', this)">Grade 10</button>
+</div>
+
+<div class="content">
+
+  <!-- GRADE 6 -->
+  <div class="grade-section active" id="g6">
+    <div class="grade-header">
+      <h2>Grade 6 Geography</h2>
+      <p>Introduces students to spatial thinking, map skills, and Canada's physical and human geography — building the tools to understand our world.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1 · Map Skills</div>
+        <div class="unit-title">Tools of Geography</div>
+        <ul class="unit-topics">
+          <li>Reading and interpreting maps: scale, legend, compass rose</li>
+          <li>Types of maps: political, physical, thematic, topographic</li>
+          <li>Latitude and longitude / coordinates</li>
+          <li>Introduction to GIS and satellite imagery</li>
+          <li>Continents, oceans and major world regions</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2 · Physical Geography</div>
+        <div class="unit-title">Canada's Physical Features</div>
+        <ul class="unit-topics">
+          <li>Canada's landform regions</li>
+          <li>Major rivers, lakes and watersheds</li>
+          <li>Climate regions across Canada</li>
+          <li>Natural vegetation and biomes</li>
+          <li>Canada's natural resources by region</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3 · Human Geography</div>
+        <div class="unit-title">People & Place in Canada</div>
+        <ul class="unit-topics">
+          <li>Population distribution: where Canadians live and why</li>
+          <li>Urban vs. rural communities</li>
+          <li>Canada's cultural mosaic</li>
+          <li>Indigenous communities and land connections</li>
+          <li>How geography affects daily life</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Map reading</span><span class="skill-chip">Coordinate systems</span><span class="skill-chip">Spatial reasoning</span><span class="skill-chip">Physical feature identification</span><span class="skill-chip">Research skills</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 7 -->
+  <div class="grade-section" id="g7">
+    <div class="grade-header">
+      <h2>Grade 7 Geography</h2>
+      <p>Examines Canada's physical patterns in depth and explores how humans interact with and adapt to their physical environments.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1 · Physical Patterns</div>
+        <div class="unit-title">Canada's Physical Environment</div>
+        <ul class="unit-topics">
+          <li>Rock types and geological history of Canada</li>
+          <li>Soil types and their formation</li>
+          <li>Canadian Shield, Great Plains, Appalachians, Cordillera</li>
+          <li>Climate factors: latitude, altitude, ocean currents, wind</li>
+          <li>Natural vegetation and soil interrelationships</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2 · Human-Environment Interaction</div>
+        <div class="unit-title">Interactions in the Environment</div>
+        <ul class="unit-topics">
+          <li>How humans adapt to different physical environments</li>
+          <li>Resource use and environmental impact</li>
+          <li>Deforestation, mining and land use</li>
+          <li>Water management and conservation</li>
+          <li>Sustainable practices in Canada</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3 · Climate & Weather</div>
+        <div class="unit-title">Understanding Canada's Climate</div>
+        <ul class="unit-topics">
+          <li>Weather vs. climate</li>
+          <li>Canada's diverse climate zones</li>
+          <li>Factors affecting regional climates</li>
+          <li>Extreme weather events in Canada</li>
+          <li>Climate change impacts on Canadian landscapes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Climate graph interpretation</span><span class="skill-chip">Physical region mapping</span><span class="skill-chip">Environmental analysis</span><span class="skill-chip">Data interpretation</span><span class="skill-chip">Geographic inquiry</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 8 -->
+  <div class="grade-section" id="g8">
+    <div class="grade-header">
+      <h2>Grade 8 Geography</h2>
+      <p>Focuses on Canada's human systems — population, migration, economic activity and urban growth — developing a deep understanding of how and why Canada looks the way it does today.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1 · Population</div>
+        <div class="unit-title">Canada's Population Patterns</div>
+        <ul class="unit-topics">
+          <li>Population distribution and density maps</li>
+          <li>Ecumene and non-ecumene regions</li>
+          <li>Birth rate, death rate and natural increase</li>
+          <li>Age-sex pyramids</li>
+          <li>Demographic transition model</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2 · Migration</div>
+        <div class="unit-title">Immigration & Migration Patterns</div>
+        <ul class="unit-topics">
+          <li>Push and pull factors of migration</li>
+          <li>History of immigration to Canada</li>
+          <li>Refugees vs. immigrants</li>
+          <li>Internal migration within Canada</li>
+          <li>Cultural impact of immigration on Canadian identity</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3 · Economic Geography</div>
+        <div class="unit-title">Economic Activity in Canada</div>
+        <ul class="unit-topics">
+          <li>Primary, secondary, tertiary and quaternary industries</li>
+          <li>Natural resource industries by region</li>
+          <li>Trade: Canada's imports and exports</li>
+          <li>Canada–US economic relationship</li>
+          <li>Technology and the knowledge economy</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4 · Urban Geography</div>
+        <div class="unit-title">Cities & Urban Growth</div>
+        <ul class="unit-topics">
+          <li>Urbanization trends in Canada</li>
+          <li>Urban land use models</li>
+          <li>Suburbanization and urban sprawl</li>
+          <li>Smart growth and sustainable cities</li>
+          <li>GTA as a case study</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Population mapping</span><span class="skill-chip">Demographic analysis</span><span class="skill-chip">Economic data interpretation</span><span class="skill-chip">Urban planning concepts</span><span class="skill-chip">Case study analysis</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 9 -->
+  <div class="grade-section" id="g9">
+    <div class="grade-header">
+      <h2>Grade 9 Geography – Issues in Canadian Geography (CGC1D / CGC1P)</h2>
+      <p>The first credit-level Geography course. Examines key geographic issues facing Canada today — from natural resources to globalization — using geographic inquiry and GIS tools.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1</div>
+        <div class="unit-title">Geographic Inquiry & Mapping</div>
+        <ul class="unit-topics">
+          <li>The geographic inquiry process</li>
+          <li>Types and uses of maps (topographic, thematic)</li>
+          <li>Introduction to GIS (Geographic Information Systems)</li>
+          <li>Interpreting aerial photos and satellite images</li>
+          <li>Spatial analysis skills</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2</div>
+        <div class="unit-title">Natural Resources & Sustainability</div>
+        <ul class="unit-topics">
+          <li>Canada's resource wealth: forests, minerals, energy, water</li>
+          <li>Resource management and environmental impact</li>
+          <li>Sustainable development principles</li>
+          <li>Energy alternatives: wind, solar, hydro</li>
+          <li>Canada's ecological footprint</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3</div>
+        <div class="unit-title">Human Systems & Globalization</div>
+        <ul class="unit-topics">
+          <li>Canada's population: diversity and distribution</li>
+          <li>Urbanization and rural decline</li>
+          <li>Globalization and its effects on Canada</li>
+          <li>Trade agreements (CUSMA/USMCA)</li>
+          <li>Migration and cultural change</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4</div>
+        <div class="unit-title">Physical Geography Issues</div>
+        <ul class="unit-topics">
+          <li>Climate change: evidence and Canadian impacts</li>
+          <li>Natural hazards in Canada</li>
+          <li>Land use conflicts</li>
+          <li>Protecting ecosystems: parks and conservation</li>
+          <li>Arctic geography and sovereignty</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">GIS literacy</span><span class="skill-chip">Topographic map reading</span><span class="skill-chip">Resource analysis</span><span class="skill-chip">Sustainability thinking</span><span class="skill-chip">Geographic inquiry</span><span class="skill-chip">Report writing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 10 -->
+  <div class="grade-section" id="g10">
+    <div class="grade-header">
+      <h2>Grade 10 Geography – Living in a Sustainable World (CGW4U / Various)</h2>
+      <p>Explores global geographic issues — development, ecosystems, climate, urbanization and world regions — with a strong emphasis on sustainability and global citizenship.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1</div>
+        <div class="unit-title">Global Development & Inequality</div>
+        <ul class="unit-topics">
+          <li>Measuring development: GDP, HDI, GII</li>
+          <li>Causes of global inequality</li>
+          <li>North vs. South: developed and developing nations</li>
+          <li>Foreign aid, trade and debt</li>
+          <li>Millennium Development Goals and SDGs</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2</div>
+        <div class="unit-title">Ecosystems & Environmental Change</div>
+        <ul class="unit-topics">
+          <li>World biomes and their characteristics</li>
+          <li>Ecosystem services and biodiversity</li>
+          <li>Deforestation: Amazon, boreal forests</li>
+          <li>Desertification and land degradation</li>
+          <li>Marine ecosystems and ocean pollution</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3</div>
+        <div class="unit-title">Climate & Atmosphere</div>
+        <ul class="unit-topics">
+          <li>Global climate systems</li>
+          <li>The enhanced greenhouse effect and global warming</li>
+          <li>Climate change impacts by world region</li>
+          <li>Extreme weather and disaster risk</li>
+          <li>International climate agreements (Paris Accord)</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4</div>
+        <div class="unit-title">Global Population & Urbanization</div>
+        <ul class="unit-topics">
+          <li>World population growth and projections</li>
+          <li>Megacities and rapid urbanization</li>
+          <li>Urban challenges: housing, water, sanitation</li>
+          <li>Smart cities and sustainable urban planning</li>
+          <li>Refugees and forced migration</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Development indicators</span><span class="skill-chip">Global systems thinking</span><span class="skill-chip">Ecosystem analysis</span><span class="skill-chip">Climate data interpretation</span><span class="skill-chip">Global citizenship</span><span class="skill-chip">Research & presentation</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showGrade(id, btn) {
+    document.querySelectorAll('.grade-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.grade-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>

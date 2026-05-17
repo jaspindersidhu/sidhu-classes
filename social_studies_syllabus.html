@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Studies Syllabus – SIDHU Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --accent: #FFB3CC;
+    --accent-light: #FFF0F5;
+    --ink: #1C1C3A;
+    --ink2: #3D3D60;
+    --muted: #7A7A9A;
+    --cream: #FAFBFF;
+    --pale: #FFF5F8;
+    --border: rgba(28,28,58,0.08);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+  .topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 60px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+  .topbar-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .topbar-brand span { width: 8px; height: 8px; background: #6B5CE7; border-radius: 50%; display: inline-block; }
+  .back-btn { font-size: 13px; font-weight: 500; color: #6B5CE7; text-decoration: none; display: flex; align-items: center; gap: 6px; padding: 7px 16px; border: 1.5px solid #6B5CE7; border-radius: 100px; transition: background 0.15s; }
+  .back-btn:hover { background: #6B5CE7; color: #fff; }
+  .hero { background: var(--pale); padding: 70px 60px 50px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: '📚'; position: absolute; right: 80px; top: 50%; transform: translateY(-50%); font-size: 160px; opacity: 0.18; pointer-events: none; }
+  .subject-tag { display: inline-flex; align-items: center; gap: 7px; background: var(--accent); color: var(--ink); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 16px; border-radius: 100px; margin-bottom: 22px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 60px); color: var(--ink); line-height: 1.05; margin-bottom: 16px; }
+  .hero p { font-size: 16px; color: var(--ink2); max-width: 560px; line-height: 1.7; margin-bottom: 28px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-pill { background: #fff; border: 1.5px solid var(--border); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 500; color: var(--ink2); }
+  .grade-nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 60px; display: flex; gap: 0; overflow-x: auto; }
+  .grade-tab { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; padding: 16px 24px; border: none; background: none; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
+  .grade-tab:hover { color: var(--ink); }
+  .grade-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .content { padding: 50px 60px; max-width: 1100px; }
+  .grade-section { display: none; }
+  .grade-section.active { display: block; }
+  .grade-header { margin-bottom: 36px; }
+  .grade-header h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .grade-header p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .units-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 40px; }
+  .unit-card { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 24px 22px; transition: border-color 0.2s, transform 0.2s; }
+  .unit-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .unit-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .unit-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .unit-topics { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .unit-topics li { font-size: 13.5px; color: var(--ink2); line-height: 1.5; padding-left: 16px; position: relative; }
+  .unit-topics li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+  .skills-box { background: var(--accent-light); border-radius: 14px; padding: 22px 24px; margin-bottom: 30px; }
+  .skills-box h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip { background: #fff; border: 1px solid rgba(28,28,58,0.1); border-radius: 100px; padding: 5px 14px; font-size: 12.5px; font-weight: 500; color: var(--ink2); }
+  @media (max-width: 768px) { .topbar, .hero, .grade-nav, .content { padding-left: 20px; padding-right: 20px; } .hero::before { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="topbar-brand" href="sidhu_coaching_brochure.html"><span></span>SIDHU Classes</a>
+  <a class="back-btn" href="javascript:history.back()">← Back</a>
+</nav>
+
+<div class="hero">
+  <div class="subject-tag">📚 Subject Overview</div>
+  <h1>Social Studies</h1>
+  <p>An engaging, Ontario curriculum-aligned program covering Canadian history, civics, government, Indigenous perspectives and world communities — helping students become informed and thoughtful citizens.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Grade 6 – 10</span>
+    <span class="hero-pill">Ontario Curriculum</span>
+    <span class="hero-pill">Mon – Fri · 2–6 PM</span>
+    <span class="hero-pill">GTA</span>
+  </div>
+</div>
+
+<div class="grade-nav">
+  <button class="grade-tab active" onclick="showGrade('g6', this)">Grade 6</button>
+  <button class="grade-tab" onclick="showGrade('g7', this)">Grade 7</button>
+  <button class="grade-tab" onclick="showGrade('g8', this)">Grade 8</button>
+  <button class="grade-tab" onclick="showGrade('g9', this)">Grade 9</button>
+  <button class="grade-tab" onclick="showGrade('g10', this)">Grade 10</button>
+</div>
+
+<div class="content">
+
+  <!-- GRADE 6 -->
+  <div class="grade-section active" id="g6">
+    <div class="grade-header">
+      <h2>Grade 6 Social Studies</h2>
+      <p>Explores the heritage and identity of Canada's communities alongside the diversity of global communities, building a sense of belonging and global awareness.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1 · Heritage & Identity</div>
+        <div class="unit-title">Communities in Canada, Past & Present</div>
+        <ul class="unit-topics">
+          <li>Characteristics of early Canadian communities</li>
+          <li>Indigenous communities: traditions and contributions</li>
+          <li>Factors that shaped community development</li>
+          <li>How identity is influenced by community</li>
+          <li>Francophone communities across Canada</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2 · Global Communities</div>
+        <div class="unit-title">Exploring the World's Communities</div>
+        <ul class="unit-topics">
+          <li>Comparing communities in different regions of the world</li>
+          <li>Cultural practices, traditions and values</li>
+          <li>How geography affects community life</li>
+          <li>Economic activities in global communities</li>
+          <li>Canada's connections to world communities</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3 · Citizenship & Government</div>
+        <div class="unit-title">Rights, Responsibilities & Community</div>
+        <ul class="unit-topics">
+          <li>Rights and responsibilities of citizens</li>
+          <li>Local government structure and roles</li>
+          <li>How communities address needs and challenges</li>
+          <li>Democratic decision-making processes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Source analysis</span><span class="skill-chip">Cultural comparison</span><span class="skill-chip">Map reading</span><span class="skill-chip">Inquiry & research</span><span class="skill-chip">Communication of ideas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 7 -->
+  <div class="grade-section" id="g7">
+    <div class="grade-header">
+      <h2>Grade 7 Social Studies</h2>
+      <p>Focuses on the physical geography of Canada and the historical development of New France and early Canada, building both geographic literacy and historical thinking.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1 · Heritage & Identity</div>
+        <div class="unit-title">New France & British North America</div>
+        <ul class="unit-topics">
+          <li>Life in New France: settlement and society</li>
+          <li>The role of the Catholic Church and seigneurial system</li>
+          <li>Indigenous peoples and European contact</li>
+          <li>The fur trade and its impacts</li>
+          <li>British conquest and its consequences</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2 · Canada's Physical Geography</div>
+        <div class="unit-title">Physical Patterns in a Changing World</div>
+        <ul class="unit-topics">
+          <li>Canada's landform regions</li>
+          <li>Climate types and patterns across Canada</li>
+          <li>Natural vegetation zones</li>
+          <li>Soils and their agricultural potential</li>
+          <li>Interactions between physical features</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3 · Interactions & Interdependence</div>
+        <div class="unit-title">People & Their Physical Environment</div>
+        <ul class="unit-topics">
+          <li>How physical geography shapes settlement patterns</li>
+          <li>Resource use and natural environments</li>
+          <li>Human modification of physical environments</li>
+          <li>Challenges of climate and terrain on Canadians</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Historical thinking</span><span class="skill-chip">Cause & effect</span><span class="skill-chip">Physical map reading</span><span class="skill-chip">Primary sources</span><span class="skill-chip">Geographic analysis</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 8 -->
+  <div class="grade-section" id="g8">
+    <div class="grade-header">
+      <h2>Grade 8 Social Studies</h2>
+      <p>Examines Canada's path to Confederation, the development of its identity as a nation and the human patterns that shape our country's population and economy today.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1 · Heritage & Identity</div>
+        <div class="unit-title">Canada: Emerging Nation (1850–1890)</div>
+        <ul class="unit-topics">
+          <li>Causes and events leading to Confederation (1867)</li>
+          <li>The Fathers of Confederation</li>
+          <li>Expansion of Canada: Manitoba, BC, PEI</li>
+          <li>The National Policy and railway building</li>
+          <li>Métis resistance: Louis Riel and the Northwest Resistance</li>
+          <li>Indigenous peoples and the Indian Act</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2 · Human Patterns</div>
+        <div class="unit-title">Canada's Human Geography</div>
+        <ul class="unit-topics">
+          <li>Population distribution and density</li>
+          <li>Push and pull factors of migration</li>
+          <li>Immigration patterns in Canada</li>
+          <li>Urban vs. rural communities</li>
+          <li>Economic activities by region</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3 · Resources & Sustainability</div>
+        <div class="unit-title">Canada's Natural Resources</div>
+        <ul class="unit-topics">
+          <li>Types and distribution of natural resources</li>
+          <li>Resource extraction and environmental impact</li>
+          <li>Renewable vs. non-renewable resources</li>
+          <li>Sustainable resource management</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Chronological thinking</span><span class="skill-chip">Document analysis</span><span class="skill-chip">Population maps</span><span class="skill-chip">Critical perspective-taking</span><span class="skill-chip">Evidence-based writing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 9 -->
+  <div class="grade-section" id="g9">
+    <div class="grade-header">
+      <h2>Grade 9 History (CHC1D / CHC1P) & Civics (CHV2O)</h2>
+      <p>Grade 9 splits into Canadian History Since World War I and a half-credit Civics course — both building informed and engaged citizenship.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">History · Unit 1</div>
+        <div class="unit-title">Canada in the 20th Century (1914–1945)</div>
+        <ul class="unit-topics">
+          <li>Canada's role in World War I</li>
+          <li>The Roaring Twenties and economic boom</li>
+          <li>The Great Depression: causes and impacts</li>
+          <li>Canada's role in World War II</li>
+          <li>The Holocaust and human rights</li>
+          <li>Women's contributions in wartime</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">History · Unit 2</div>
+        <div class="unit-title">Post-War Canada (1945–Present)</div>
+        <ul class="unit-topics">
+          <li>The Cold War and Canada's role</li>
+          <li>The Quiet Revolution in Quebec</li>
+          <li>Immigration and multiculturalism</li>
+          <li>The Charter of Rights and Freedoms (1982)</li>
+          <li>Indigenous rights and reconciliation</li>
+          <li>Canada in a global context today</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Civics · Unit 3</div>
+        <div class="unit-title">Civics & Citizenship (CHV2O)</div>
+        <ul class="unit-topics">
+          <li>Rights and responsibilities of Canadian citizens</li>
+          <li>Municipal, provincial and federal government</li>
+          <li>The electoral system and voting</li>
+          <li>How laws are made</li>
+          <li>Media literacy and civic engagement</li>
+          <li>Active citizenship and community action</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Historical significance</span><span class="skill-chip">Cause & consequence</span><span class="skill-chip">Civic literacy</span><span class="skill-chip">Perspective-taking</span><span class="skill-chip">Argument writing</span><span class="skill-chip">Media analysis</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADE 10 -->
+  <div class="grade-section" id="g10">
+    <div class="grade-header">
+      <h2>Grade 10 History (CHC2D / CHC2P)</h2>
+      <p>A full credit course examining Canadian history from 1914 to the present — developing deep historical thinking and an understanding of how Canada became the nation it is today.</p>
+    </div>
+    <div class="units-grid">
+      <div class="unit-card">
+        <div class="unit-num">Unit 1</div>
+        <div class="unit-title">Canada in World War I (1914–1918)</div>
+        <ul class="unit-topics">
+          <li>Causes of World War I</li>
+          <li>Canada's military contributions: Vimy Ridge, Passchendaele</li>
+          <li>The conscription crisis</li>
+          <li>Role of women and minorities</li>
+          <li>The impact of WWI on Canadian identity</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 2</div>
+        <div class="unit-title">Between the Wars (1919–1939)</div>
+        <ul class="unit-topics">
+          <li>Post-war Canada and the Treaty of Versailles</li>
+          <li>The 1920s: prosperity and social change</li>
+          <li>The Great Depression: causes, Dust Bowl, Bennett's government</li>
+          <li>Political responses: CCF, Social Credit</li>
+          <li>Rise of Fascism and the road to WWII</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 3</div>
+        <div class="unit-title">Canada in World War II (1939–1945)</div>
+        <ul class="unit-topics">
+          <li>Canada's decision to enter the war</li>
+          <li>Key battles and Canada's military role</li>
+          <li>The Holocaust and human rights</li>
+          <li>Internment of Japanese Canadians</li>
+          <li>Home front: rationing, women in industry</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="unit-num">Unit 4</div>
+        <div class="unit-title">Post-War Canada to the Present</div>
+        <ul class="unit-topics">
+          <li>The Cold War, NATO and peacekeeping</li>
+          <li>The Quiet Revolution and bilingualism</li>
+          <li>Immigration and multiculturalism policy</li>
+          <li>The Charter of Rights and Freedoms</li>
+          <li>Indigenous rights and the Truth & Reconciliation Commission</li>
+          <li>Canada's role in the modern world</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skills-box">
+      <h4>Key Skills Developed</h4>
+      <div class="skills-list">
+        <span class="skill-chip">Historical inquiry</span><span class="skill-chip">Primary & secondary sources</span><span class="skill-chip">Continuity & change</span><span class="skill-chip">Ethical judgement</span><span class="skill-chip">Essay writing</span><span class="skill-chip">Debate & discussion</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showGrade(id, btn) {
+    document.querySelectorAll('.grade-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.grade-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
